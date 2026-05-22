@@ -22,7 +22,8 @@ export default function EditUserForm() {
     landmark: '',
     pincode: '',
     streetAddress: '',
-    role: ''
+    role: '',
+    isActive: true  // Added isActive field
   });
 
   const [showCopied, setShowCopied] = useState(false);
@@ -43,7 +44,6 @@ export default function EditUserForm() {
 
         if (data.status === "success" && data.data) {
           const user = data.data;
-
           setFormData({
             name: user.name || '',
             email: user.email || '',
@@ -60,7 +60,8 @@ export default function EditUserForm() {
             pincode: user.pincode || '',
             streetAddress: user.street_address || '',
             role: user.role || '',
-            profilePic: user.profile_pic ? `${import.meta.env.VITE_API_URL}uploads/users/${user.profile_pic}` : ''
+            profilePic: user.profile_pic ? `${import.meta.env.VITE_API_URL}uploads/users/${user.profile_pic}` : '',
+            isActive: user.status ? user.status === "active" : true,
           });
 
           if (user.state) {
@@ -147,6 +148,11 @@ export default function EditUserForm() {
     if (errors.password) setErrors({ ...errors, password: '' });
   };
 
+  // Handle active status change
+  const handleActiveStatusChange = (e) => {
+    setFormData(prev => ({ ...prev, isActive: e.target.checked }));
+  };
+
   // 🔵 Validation
   const validateForm = () => {
     const newErrors = {};
@@ -184,49 +190,12 @@ export default function EditUserForm() {
   };
 
   // 🟢 Submit handler
-  // const handleSubmit = async () => {
-  //     if (!validateForm()) return;
-  //     try {
-  //         const form = new FormData();
-  //         Object.entries(formData).forEach(([key, value]) => {
-  //             if (value !== null) form.append(key, value);
-  //         });
-  //         form.append('id', id);
-  //         form.append('_method', 'PUT');
-
-  //         //   console.log("Form data entries:");
-  //         //   for (let [key, value] of form.entries()) {
-  //         //     console.log(key, ":", value);
-  //         //   }
-
-
-  //         const response = await fetch(`${import.meta.env.VITE_API_URL}api/user.php?id=${id}`, {
-  //             method: 'POST',
-  //             body: form,
-  //         });
-
-  //         const result = await response.json();
-  //         //   console.log("Updated fields:", result.data);
-
-  //         if (result.status) {
-  //             toast.success(result.message);
-  //         } else {
-  //             toast.error(result.message);
-  //             // alert(result.message || 'Failed to update user');
-  //         }
-  //     } catch (error) {
-  //         console.error('Error submitting form:', error);
-  //         toast.error('Something went wrong!');
-  //     }
-  // };
-
   const handleSubmit = async () => {
     if (!validateForm()) return;
 
-    setLoading(true); // Disable button + change label
+    setLoading(true);
 
     try {
-      // ⏳ Add delay before submitting (Adjust time in ms)
       await new Promise(resolve => setTimeout(resolve, 1000));
 
       const form = new FormData();
@@ -254,11 +223,9 @@ export default function EditUserForm() {
       console.error('Error submitting form:', error);
       toast.error('Something went wrong!');
     } finally {
-      setLoading(false); // Re-enable button
+      setLoading(false);
     }
   };
-
-
 
   // 🧩 UI Rendering
   return (
@@ -446,7 +413,6 @@ export default function EditUserForm() {
             )}
           </div>
 
-
           {/* City */}
           <div className="flex flex-col">
             <label className="mb-1 font-medium text-gray-700">
@@ -485,7 +451,6 @@ export default function EditUserForm() {
               </span>
             )}
           </div>
-
 
           {/* Locality */}
           <div className="flex flex-col">
@@ -619,6 +584,25 @@ export default function EditUserForm() {
               </div>
             </>
           )}
+
+          {/* Active Status Checkbox - Added here */}
+          <div className="flex flex-col md:col-span-2 mt-4 pt-4 border-t">
+            <label className="flex items-center gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={formData.isActive}
+                onChange={handleActiveStatusChange}
+                className="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+              />
+              <span className="font-medium text-gray-700">
+                Active (सक्रिय)
+              </span>
+              <span className="text-sm text-gray-500 ml-2">
+                {formData.isActive ? "User is currently active" : "User is currently inactive"}
+              </span>
+            </label>
+           
+          </div>
         </div>
 
         {/* Submit Button */}
@@ -630,7 +614,6 @@ export default function EditUserForm() {
           >
             {loading ? "Please wait..." : "Submit (जमा करें)"}
           </button>
-
         </div>
       </div>
     </div>
