@@ -327,10 +327,8 @@ const StepperCustomerForm = () => {
           stepErrors[`timerUsedOther_${index}`] = 'Please specify other timer';
         }
 
-        if (!grower.modelOfLight) stepErrors[`modelOfLight_${index}`] = 'Model of Light is required';
-        if (grower.modelOfLight === 'Other' && !grower.modelOfLightOther.trim()) stepErrors[`modelOfLightOther_${index}`] = 'Please specify other model of light';
-        if (!grower.lengthOfLight) stepErrors[`lengthOfLight_${index}`] = 'Length of Light is required';
-        if (grower.lengthOfLight === 'Other' && !grower.lengthOfLightOther.trim()) stepErrors[`lengthOfLightOther_${index}`] = 'Please specify other length of light';
+        // Removed validations for numLights, modelOfLight, lengthOfLight
+
         if (!grower.tankCapacity) stepErrors[`tankCapacity_${index}`] = 'Tank Capacity is required';
         if (grower.tankCapacity === 'Other' && !grower.tankCapacityOther.trim()) stepErrors[`tankCapacityOther_${index}`] = 'Please specify other tank capacity';
         if (!grower.nutritionGiven) stepErrors[`nutritionGiven_${index}`] = 'Nutrition Given is required';
@@ -1013,9 +1011,10 @@ const handleStateChange = (e) => {
                     )}
                   </div>
 
+                  {/* No. of Lights - Removed red star and validation */}
                   <div className="flex flex-col">
                     <label className="mb-1 font-medium text-gray-700">
-                      No. of Lights <span className="text-red-500">*</span>
+                      No. of Lights
                     </label>
                     <input
                       type="number"
@@ -1028,9 +1027,10 @@ const handleStateChange = (e) => {
                     {errors[`numLights_${index}`] && <span className="text-red-500 text-sm mt-1">{errors[`numLights_${index}`]}</span>}
                   </div>
 
+                  {/* Model of Lights - Removed red star and validation */}
                   <div className="flex flex-col">
                     <label className="mb-1 font-medium text-gray-700">
-                      Model of Lights <span className="text-red-500">*</span>
+                      Model of Lights
                     </label>
                     <select
                       name="modelOfLight"
@@ -1055,9 +1055,10 @@ const handleStateChange = (e) => {
                     {errors[`modelOfLightOther_${index}`] && <span className="text-red-500 text-sm mt-1">{errors[`modelOfLightOther_${index}`]}</span>}
                   </div>
 
+                  {/* Length of Lights - Removed red star and validation */}
                   <div className="flex flex-col">
                     <label className="mb-1 font-medium text-gray-700">
-                      Length of Lights <span className="text-red-500">*</span>
+                      Length of Lights
                     </label>
                     <select
                       name="lengthOfLight"
@@ -1399,19 +1400,19 @@ const handleStateChange = (e) => {
                         <div>
                           <p className="text-gray-800">
                             <span className="font-medium text-gray-600">No. of Lights: </span>
-                            {grower.numLights}
+                            {grower.numLights || 'N/A'}
                           </p>
                         </div>
                         <div>
                           <p className="text-gray-800">
                             <span className="font-medium text-gray-600">Model of Lights: </span>
-                            {grower.modelOfLight === 'Other' ? grower.modelOfLightOther : grower.modelOfLight}
+                            {grower.modelOfLight === 'Other' ? grower.modelOfLightOther : grower.modelOfLight || 'N/A'}
                           </p>
                         </div>
                         <div>
                           <p className="text-gray-800">
                             <span className="font-medium text-gray-600">Length of Lights: </span>
-                            {grower.lengthOfLight === 'Other' ? grower.lengthOfLightOther : grower.lengthOfLight}
+                            {grower.lengthOfLight === 'Other' ? grower.lengthOfLightOther : grower.lengthOfLight || 'N/A'}
                           </p>
                         </div>
                         <div>
@@ -1567,16 +1568,6 @@ const handleStateChange = (e) => {
                   </button>
                 ) : (
                   <div className="flex gap-3">
-                    {/* <button
-                      type="button"
-                      onClick={downloadReviewAsImage}
-                      className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2 rounded-lg flex items-center gap-2 transition"
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                      </svg>
-                      Download
-                    </button> */}
                     <button
                       type="button"
                       onClick={handleSubmit}
