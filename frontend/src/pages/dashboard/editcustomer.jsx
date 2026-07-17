@@ -775,10 +775,8 @@ const StepperCustomerForm = () => {
           stepErrors[`timerUsedOther_${index}`] = 'Please specify other timer';
         }
 
-        if (!grower.modelOfLight) stepErrors[`modelOfLight_${index}`] = 'Model of Light is required';
-        if (grower.modelOfLight === 'Other' && !grower.modelOfLightOther.trim()) stepErrors[`modelOfLightOther_${index}`] = 'Please specify other model of light';
-        if (!grower.lengthOfLight) stepErrors[`lengthOfLight_${index}`] = 'Length of Light is required';
-        if (grower.lengthOfLight === 'Other' && !grower.lengthOfLightOther.trim()) stepErrors[`lengthOfLightOther_${index}`] = 'Please specify other length of light';
+        // REMOVED VALIDATIONS FOR: modelOfLight, lengthOfLight, numLights
+        
         if (!grower.tankCapacity) stepErrors[`tankCapacity_${index}`] = 'Tank Capacity is required';
         if (grower.tankCapacity === 'Other' && !grower.tankCapacityOther.trim()) stepErrors[`tankCapacityOther_${index}`] = 'Please specify other tank capacity';
         if (!grower.nutritionGiven) stepErrors[`nutritionGiven_${index}`] = 'Nutrition Given is required';
@@ -1602,10 +1600,10 @@ const StepperCustomerForm = () => {
                     )}
                   </div>
 
-                  {/* Number of Lights */}
+                  {/* Number of Lights - Removed red star and validation */}
                   <div className="flex flex-col">
                     <label className="mb-1 font-medium text-gray-700">
-                      No. of Lights <span className="text-red-500">*</span>
+                      No. of Lights
                     </label>
                     <input
                       type="number"
@@ -1618,10 +1616,10 @@ const StepperCustomerForm = () => {
                     {errors[`numLights_${index}`] && <span className="text-red-500 text-sm mt-1">{errors[`numLights_${index}`]}</span>}
                   </div>
 
-                  {/* Model of Lights */}
+                  {/* Model of Lights - Removed red star and validation */}
                   <div className="flex flex-col">
                     <label className="mb-1 font-medium text-gray-700">
-                      Model of Lights <span className="text-red-500">*</span>
+                      Model of Lights
                     </label>
                     <select
                       name="modelOfLight"
@@ -1646,10 +1644,10 @@ const StepperCustomerForm = () => {
                     {errors[`modelOfLightOther_${index}`] && <span className="text-red-500 text-sm mt-1">{errors[`modelOfLightOther_${index}`]}</span>}
                   </div>
 
-                  {/* Length of Lights */}
+                  {/* Length of Lights - Removed red star and validation */}
                   <div className="flex flex-col">
                     <label className="mb-1 font-medium text-gray-700">
-                      Length of Lights <span className="text-red-500">*</span>
+                      Length of Lights
                     </label>
                     <select
                       name="lengthOfLight"
@@ -1985,23 +1983,23 @@ const StepperCustomerForm = () => {
                         <div>
                           <p className="text-gray-800">
                             <span className="font-medium text-gray-600">No. of Lights: </span>
-                            {grower.numLights}
+                            {grower.numLights || 'N/A'}
                           </p>
                         </div>
                         <div>
                           <p className="text-gray-800">
                             <span className="font-medium text-gray-600">Model of Lights: </span>
                             {grower.modelOfLight === "Other"
-                              ? grower.modelOfLightOther
-                              : grower.modelOfLight}
+                              ? grower.modelOfLightOther || 'N/A'
+                              : grower.modelOfLight || 'N/A'}
                           </p>
                         </div>
                         <div>
                           <p className="text-gray-800">
                             <span className="font-medium text-gray-600">Length of Lights: </span>
                             {grower.lengthOfLight === "Other"
-                              ? grower.lengthOfLightOther
-                              : grower.lengthOfLight}
+                              ? grower.lengthOfLightOther || 'N/A'
+                              : grower.lengthOfLight || 'N/A'}
                           </p>
                         </div>
                         <div>
