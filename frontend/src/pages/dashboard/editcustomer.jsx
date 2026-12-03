@@ -61,6 +61,8 @@ const StepperCustomerForm = () => {
     locality: '',
     landmark: '',
     pincode: '',
+    billingName: '',
+    gstNumber: '',
     isActive: true
   });
   const [phoneExists, setPhoneExists] = useState(false);
@@ -355,9 +357,9 @@ const StepperCustomerForm = () => {
         const response = await fetch(`${import.meta.env.VITE_API_URL}api/customer.php?id=${id}`);
         const data = await response.json();
 
-        console.log("✅ Full API Response:", data);
-        console.log("📊 Grower Timer Data (raw):", data.grower_timer);
-        console.log("📊 Individual Grower Data:", data.grower);
+        // console.log("✅ Full API Response:", data);
+        // console.log("📊 Grower Timer Data (raw):", data.grower_timer);
+        // console.log("📊 Individual Grower Data:", data.grower);
 
         if (data.status === "success" && data.data) {
           const user = Array.isArray(data.data) ? data.data[0] : data.data;
@@ -376,6 +378,8 @@ const StepperCustomerForm = () => {
             landmark: user.landmark || '',
             locality: user.locality || '',
             address: user.street_address || '',
+            billingName: user.billing_name || '',
+            gstNumber: user.gst_number || '',
             profilePic: user.profile_pic || '',
             isActive: user.status ? user.status === "active" : true,
           };
@@ -399,7 +403,7 @@ const StepperCustomerForm = () => {
             }
           });
 
-          console.log("📊 Timers grouped by grower ID:", timersByGrowerId);
+          // console.log("📊 Timers grouped by grower ID:", timersByGrowerId);
 
           const newGrowersData = growerArray.map((g, growerIndex) => {
             const growerId = g.id || g.grower_id || `grower_${growerIndex}`;
@@ -448,7 +452,7 @@ const StepperCustomerForm = () => {
             // First, try to get timers specifically assigned to this grower
             const timersForThisGrower = timersByGrowerId[growerId] || [];
 
-            console.log(`Grower ${growerId} - specific timers:`, timersForThisGrower);
+            //console.log(`Grower ${growerId} - specific timers:`, timersForThisGrower);
 
             if (timersForThisGrower.length > 0) {
               timersForThisGrower.forEach(timer => {
@@ -633,7 +637,7 @@ const StepperCustomerForm = () => {
                 timerUsedOther = g.timer_used_other || timerUsedOther;
 
               } catch (e) {
-                console.error("Error parsing timer data:", e);
+                // console.error("Error parsing timer data:", e);
                 if (typeof g.timer_used === 'string') {
                   const isCustomTimer = !timerOptions.includes(g.timer_used);
 
@@ -656,12 +660,12 @@ const StepperCustomerForm = () => {
               }
             });
 
-            console.log(`Grower ${growerId} FINAL timer data:`, {
-              timerUsed,
-              timerQuantities,
-              timerUsedOther,
-              timerCount: timerUsed.length
-            });
+            // console.log(`Grower ${growerId} FINAL timer data:`, {
+            //   timerUsed,
+            //   timerQuantities,
+            //   timerUsedOther,
+            //   timerCount: timerUsed.length
+            // });
 
             return {
               growerId: growerId,
@@ -931,34 +935,34 @@ const StepperCustomerForm = () => {
     });
 
     // Debug logging
-    console.log("=== FORM PAYLOAD DEBUG ===");
-    console.log("Full processed growers array:", growersForJson);
+    // console.log("=== FORM PAYLOAD DEBUG ===");
+    // console.log("Full processed growers array:", growersForJson);
 
     // Check data types
-    growersForJson.forEach((grower, index) => {
-      console.log(`\nGrower ${index}:`);
-      console.log(`timerUsed:`, grower.timerUsed);
-      console.log(`timerQuantities:`, grower.timerQuantities);
-      console.log(`timerUsedOther:`, grower.timerUsedOther);
-    });
+    // growersForJson.forEach((grower, index) => {
+    //   console.log(`\nGrower ${index}:`);
+    //   console.log(`timerUsed:`, grower.timerUsed);
+    //   console.log(`timerQuantities:`, grower.timerQuantities);
+    //   console.log(`timerUsedOther:`, grower.timerUsedOther);
+    // });
 
-    console.log("\nFinal growers JSON to send:");
-    console.log(JSON.stringify(growersForJson, null, 2));
+    // console.log("\nFinal growers JSON to send:");
+    // console.log(JSON.stringify(growersForJson, null, 2));
 
     // Log FormData entries
-    console.log("\nFormData entries:");
+    // console.log("\nFormData entries:");
     for (let pair of formPayload.entries()) {
       if (pair[0] === 'growers') {
         try {
           const parsed = JSON.parse(pair[1]);
-          console.log("growers (parsed):", parsed);
+          // console.log("growers (parsed):", parsed);
         } catch (e) {
-          console.log("growers (raw):", pair[1]);
+          // console.log("growers (raw):", pair[1]);
         }
       } else if (!(pair[1] instanceof File)) {
-        console.log(pair[0] + ": ", pair[1]);
+        // console.log(pair[0] + ": ", pair[1]);
       } else {
-        console.log(pair[0] + ": [File]");
+        // console.log(pair[0] + ": [File]");
       }
     }
 
@@ -980,12 +984,12 @@ const StepperCustomerForm = () => {
         setErrors({});
       } else {
         toast.error(result.error || "Something went wrong");
-        console.error("Server error details:", result);
+        // console.error("Server error details:", result);
       }
 
     } catch (error) {
       toast.error("Error submitting form");
-      console.error("Error submitting form:", error);
+      // console.error("Error submitting form:", error);
     } finally {
       setLoading(false);
     }
@@ -1051,7 +1055,7 @@ const StepperCustomerForm = () => {
 
       toast.success(`Review downloaded as ${fileName}`);
     } catch (error) {
-      console.error("Error downloading review:", error);
+      // console.error("Error downloading review:", error);
       toast.error("Failed to download review. Please try again.");
     }
   };
@@ -1344,6 +1348,34 @@ const StepperCustomerForm = () => {
               {errors.address && (
                 <span className="text-red-500 text-sm mt-1">{errors.address}</span>
               )}
+            </div>
+
+            <div className="flex flex-col">
+              <label className="mb-1 font-medium text-gray-700">
+                Billing Name (बिलिंग नाम)
+              </label>
+              <input
+                type="text"
+                name="billingName"
+                value={formData.billingName}
+                onChange={handleInputChange}
+                placeholder="Enter billing name"
+                className={`px-3 py-2 border rounded-lg shadow-sm focus:ring-2 focus:outline-none transition}`}
+              />
+            </div>
+
+            <div className="flex flex-col">
+              <label className="mb-1 font-medium text-gray-700">
+                GST Number (GST संख्या)
+              </label>
+              <input
+                type="text"
+                name="gstNumber"
+                value={formData.gstNumber}
+                onChange={handleInputChange}
+                placeholder="Enter GST number"
+                className={`px-3 py-2 border rounded-lg shadow-sm focus:ring-2 focus:outline-none transition}`}
+              />
             </div>
 
             {/* Active Checkbox */}
@@ -1847,18 +1879,33 @@ const StepperCustomerForm = () => {
                       {formData.pincode}
                     </p>
                   </div>
+                  
                   {formData.landmark && (
-                    <div className="md:col-span-2">
+                    <div>
                       <p className="text-gray-800">
                         <span className="font-medium text-gray-600">Landmark: </span>
                         {formData.landmark}
                       </p>
                     </div>
                   )}
-                  <div className="md:col-span-2">
+                  <div>
                     <p className="text-gray-800">
                       <span className="font-medium text-gray-600">Address: </span>
                       {formData.address}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-gray-800">
+                      <span className="font-medium text-gray-600">Billing Name: </span>
+                      {formData.billingName}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-gray-800">
+                      <span className="font-medium text-gray-600">GST Number: </span>
+                      {formData.gstNumber}
                     </p>
                   </div>
 
@@ -1889,7 +1936,7 @@ const StepperCustomerForm = () => {
                     )}
                   </div>
 
-                  <div className="md:col-span-2">
+                  <div>
                     <p className="text-gray-800">
                       <span className="font-medium text-gray-600">Status: </span>
                       <span
