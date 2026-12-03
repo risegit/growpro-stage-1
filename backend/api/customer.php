@@ -87,6 +87,8 @@ switch ($method) {
         $phone = $_POST['phoneNumber'] ?? '';
         $staffPhone = $_POST['staffPhoneNumber'] ?? '';
         $address = $_POST['address'] ?? '';
+        $billingName = $_POST['billingName'] ?? '';
+        $gstNumber = $_POST['gstNumber'] ?? '';
         $state = $_POST['state'] ?? '';
         $city = $_POST['city'] ?? '';
         $locality = $_POST['locality'] ?? '';
@@ -153,7 +155,7 @@ switch ($method) {
             if ($conn->query($sql)) {
                 $user_id = $conn->insert_id;
                 
-                $sql1="INSERT INTO `customers_details` (`user_id`, `staff_phone`, `state`, `city`, `locality`, `landmark`, `pincode`, `street_address`,  `created_by`, `updated_by`, `date`, `time`) VALUES ('$user_id','$staffPhone','$state','$city','$locality','$landmark','$pincode','$address','1','1','$date','$time')";
+                $sql1="INSERT INTO `customers_details` (`user_id`, `staff_phone`, `state`, `city`, `locality`, `landmark`, `pincode`, `street_address`, `billing_name`, `gst_number`, `created_by`, `updated_by`, `date`, `time`) VALUES ('$user_id','$staffPhone','$state','$city','$locality','$landmark','$pincode','$address','$billingName','$gstNumber','1','1','$date','$time')";
                 $queryPlant='';
                 $newName='';
                 $k=0;
@@ -242,6 +244,8 @@ switch ($method) {
         $phone = $_POST['phoneNumber'] ?? '';
         $staffPhone = $_POST['staffPhoneNumber'] ?? '';
         $address = $_POST['address'] ?? '';
+        $billingName = $_POST['billingName'] ?? '';
+        $gstNumber = $_POST['gstNumber'] ?? '';
         $state = $_POST['state'] ?? '';
         $city = $_POST['city'] ?? '';
         $locality = $_POST['locality'] ?? '';
@@ -325,7 +329,7 @@ switch ($method) {
             $growerIDs=[];
             if ($conn->query($sql)) {
                                 
-                $sql1="UPDATE `customers_details` SET `staff_phone`='$staffPhone',`state`='$state',`city`='$city',`locality`='$locality',`landmark`='$landmark',`pincode`='$pincode',`street_address`='$address' WHERE user_id=$user_id";
+                $sql1="UPDATE `customers_details` SET `staff_phone`='$staffPhone',`state`='$state',`city`='$city',`locality`='$locality',`landmark`='$landmark',`pincode`='$pincode',`street_address`='$address',`billing_name`='$billingName',`gst_number`='$gstNumber' WHERE user_id=$user_id";
                 $plantNAME='';
                 $queryPlant='';
                 $newName='';

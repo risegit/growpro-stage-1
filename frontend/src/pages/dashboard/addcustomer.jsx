@@ -13,6 +13,8 @@ const StepperCustomerForm = () => {
     staffPhoneNumber: '',
     profilePic: null,
     address: '',
+    billingName: '',
+    gstNumber: '',
     state: '',
     city: '',
     locality: '',
@@ -746,7 +748,39 @@ const handleStateChange = (e) => {
               />
               {errors.address && <span className="text-red-500 text-sm mt-1">{errors.address}</span>}
             </div>
+
+            <div className="flex-1 flex flex-col">
+              <label className="mb-1 font-medium text-gray-700">
+                Billing Name (बिलिंग नाम)
+              </label>
+              <input
+                type="text"
+                name="billingName"
+                value={formData.billingName}
+                onChange={handleInputChange}
+                placeholder="Enter billing name"
+                className={`px-3 py-2 border rounded-lg shadow-sm focus:ring-2 focus:outline-none transition'
+                  }`}
+              />
+            </div>
+
+            {/* GST Number */}
+            <div className="flex-1 flex flex-col">
+              <label className="mb-1 font-medium text-gray-700">
+                GST Number (जीएसटी संख्या)
+              </label>
+              <input
+                type="text"
+                name="gstNumber"
+                value={formData.gstNumber}
+                onChange={handleInputChange}
+                placeholder="Enter GST number"
+                className={`px-3 py-2 border rounded-lg shadow-sm focus:ring-2 focus:outline-none transition'
+                  }`}
+              />
+            </div>
           </div>
+          
         );
 
       case 2:
@@ -1320,6 +1354,18 @@ const handleStateChange = (e) => {
                       <p className="text-gray-800">
                         <span className="font-medium text-gray-600">Address: </span>
                         {formData.address}
+                      </p>
+                    </div>
+                    <div className="md:col-span-2">
+                      <p className="text-gray-800">
+                        <span className="font-medium text-gray-600">Billing Name: </span>
+                        {formData.billingName || "N/A"}
+                      </p>
+                    </div>
+                    <div className="md:col-span-2">
+                      <p className="text-gray-800">
+                        <span className="font-medium text-gray-600">GST Number: </span>
+                        {formData.gstNumber || "N/A"}
                       </p>
                     </div>
                   </div>
